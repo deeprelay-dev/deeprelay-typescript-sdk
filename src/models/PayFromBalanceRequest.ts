@@ -25,6 +25,12 @@ export interface PayFromBalanceRequest {
      * @memberof PayFromBalanceRequest
      */
     planKey: string;
+    /**
+     * The buyer's confirmation that this is their only deeprelay plan (one plan per person, https://deeprelay.ai/terms#plans). Required as `true` when the call starts a new plan, else 400 `one_plan_confirmation_required`; ignored for an upgrade or an unpaid renewal.
+     * @type {boolean}
+     * @memberof PayFromBalanceRequest
+     */
+    onePlanConfirmed?: boolean;
 }
 
 /**
@@ -46,6 +52,7 @@ export function PayFromBalanceRequestFromJSONTyped(json: any, ignoreDiscriminato
     return {
         
         'planKey': json['plan_key'],
+        'onePlanConfirmed': json['one_plan_confirmed'] == null ? undefined : json['one_plan_confirmed'],
     };
 }
 
@@ -61,6 +68,7 @@ export function PayFromBalanceRequestToJSONTyped(value?: PayFromBalanceRequest |
     return {
         
         'plan_key': value['planKey'],
+        'one_plan_confirmed': value['onePlanConfirmed'],
     };
 }
 

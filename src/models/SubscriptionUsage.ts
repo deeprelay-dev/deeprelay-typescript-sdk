@@ -62,17 +62,29 @@ export interface SubscriptionUsage {
      */
     weightedOutputTokens: number;
     /**
-     * Weighted input tokens over the trailing 7 days, against `quota.weekly_input_tokens`. A rolling figure, not a period one — it can be non-zero moments after a period rolls over.
+     * Weighted input tokens this week (from `week_start` to now), against `quota.weekly_input_tokens`. A weekly figure, not a period one: it can be non-zero moments after a period rolls over, and it returns to 0 at `week_resets_at`.
      * @type {number}
      * @memberof SubscriptionUsage
      */
     weeklyWeightedInputTokens: number;
     /**
-     * Weighted output tokens over the trailing 7 days, against `quota.weekly_output_tokens`. A rolling figure, like `weekly_weighted_input_tokens`.
+     * Weighted output tokens this week, against `quota.weekly_output_tokens`. Same week as `weekly_weighted_input_tokens`.
      * @type {number}
      * @memberof SubscriptionUsage
      */
     weeklyWeightedOutputTokens: number;
+    /**
+     * Start of the week the weekly figures cover, RFC 3339 in UTC. Usually the previous weekly reset; later than that when a one-off reset happened this week.
+     * @type {Date}
+     * @memberof SubscriptionUsage
+     */
+    weekStart: Date;
+    /**
+     * When both weekly caps reset, RFC 3339 in UTC. The week is fixed per subscription: it resets once a week, on the weekday and at the time of day the subscription started, so this is always the same weekday and time. The same instant as the x-deeprelay-quota-weekly-reset response header.
+     * @type {Date}
+     * @memberof SubscriptionUsage
+     */
+    weekResetsAt: Date;
     /**
      * List-price metered cost of this period's plan traffic in micro-cents (1e-6 cent), against `quota.max_usage_micro_cents`.
      * @type {number}
@@ -98,7 +110,7 @@ export interface SubscriptionUsage {
      */
     byModel?: Array<SubscriptionModelUsage>;
     /**
-     * The same breakdown over the trailing 7 days, against the weekly caps. Omitted under the same conditions as `by_model`.
+     * The same breakdown for this week (from `week_start`), against the weekly caps. Omitted under the same conditions as `by_model`.
      * @type {Array<SubscriptionModelUsage>}
      * @memberof SubscriptionUsage
      */
@@ -121,6 +133,8 @@ export function instanceOfSubscriptionUsage(value: object): value is Subscriptio
     if ((!('weightedOutputTokens' in (value as Record<string, any>)) && !('weighted_output_tokens' in (value as Record<string, any>))) || ((value as Record<string, any>)['weightedOutputTokens'] === undefined && (value as Record<string, any>)['weighted_output_tokens'] === undefined)) return false;
     if ((!('weeklyWeightedInputTokens' in (value as Record<string, any>)) && !('weekly_weighted_input_tokens' in (value as Record<string, any>))) || ((value as Record<string, any>)['weeklyWeightedInputTokens'] === undefined && (value as Record<string, any>)['weekly_weighted_input_tokens'] === undefined)) return false;
     if ((!('weeklyWeightedOutputTokens' in (value as Record<string, any>)) && !('weekly_weighted_output_tokens' in (value as Record<string, any>))) || ((value as Record<string, any>)['weeklyWeightedOutputTokens'] === undefined && (value as Record<string, any>)['weekly_weighted_output_tokens'] === undefined)) return false;
+    if ((!('weekStart' in (value as Record<string, any>)) && !('week_start' in (value as Record<string, any>))) || ((value as Record<string, any>)['weekStart'] === undefined && (value as Record<string, any>)['week_start'] === undefined)) return false;
+    if ((!('weekResetsAt' in (value as Record<string, any>)) && !('week_resets_at' in (value as Record<string, any>))) || ((value as Record<string, any>)['weekResetsAt'] === undefined && (value as Record<string, any>)['week_resets_at'] === undefined)) return false;
     if ((!('costMicroCents' in (value as Record<string, any>)) && !('cost_micro_cents' in (value as Record<string, any>))) || ((value as Record<string, any>)['costMicroCents'] === undefined && (value as Record<string, any>)['cost_micro_cents'] === undefined)) return false;
     return true;
 }
@@ -141,6 +155,8 @@ export function SubscriptionUsageFromJSONTyped(json: any, ignoreDiscriminator: b
         'weightedOutputTokens': json['weighted_output_tokens'],
         'weeklyWeightedInputTokens': json['weekly_weighted_input_tokens'],
         'weeklyWeightedOutputTokens': json['weekly_weighted_output_tokens'],
+        'weekStart': (new Date(json['week_start'])),
+        'weekResetsAt': (new Date(json['week_resets_at'])),
         'costMicroCents': json['cost_micro_cents'],
         'searches': json['searches'] == null ? undefined : json['searches'],
         'recentPaygCalls24h': json['recent_payg_calls_24h'] == null ? undefined : json['recent_payg_calls_24h'],
@@ -167,6 +183,8 @@ export function SubscriptionUsageToJSONTyped(value?: SubscriptionUsage | null, i
         'weighted_output_tokens': value['weightedOutputTokens'],
         'weekly_weighted_input_tokens': value['weeklyWeightedInputTokens'],
         'weekly_weighted_output_tokens': value['weeklyWeightedOutputTokens'],
+        'week_start': value['weekStart'].toISOString(),
+        'week_resets_at': value['weekResetsAt'].toISOString(),
         'cost_micro_cents': value['costMicroCents'],
         'searches': value['searches'],
         'recent_payg_calls_24h': value['recentPaygCalls24h'],

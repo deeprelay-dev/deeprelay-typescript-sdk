@@ -35,13 +35,13 @@ export interface SubscriptionQuota {
      */
     outputTokensMonthly: number;
     /**
-     * Weighted input tokens allowed over a ROLLING 7-day window. This cap slides with the clock; it does not reset with the billing period. 0 means no weekly input cap is configured on this deployment.
+     * Weighted input tokens allowed per week. The week is fixed per subscription: both weekly caps reset together once a week, at `usage.week_resets_at` (the weekday and time of day the subscription started), not with the billing period. 0 means no weekly input cap is configured on this deployment.
      * @type {number}
      * @memberof SubscriptionQuota
      */
     weeklyInputTokens: number;
     /**
-     * Weighted output tokens allowed over a ROLLING 7-day window, independent of the weekly input cap. Slides with the clock; it does not reset with the billing period. Reasoning tokens are output tokens. 0 means no weekly output cap is configured.
+     * Weighted output tokens allowed per week, independent of the weekly input cap but reset at the same time (`usage.week_resets_at`), not with the billing period. Reasoning tokens are output tokens. 0 means no weekly output cap is configured.
      * @type {number}
      * @memberof SubscriptionQuota
      */

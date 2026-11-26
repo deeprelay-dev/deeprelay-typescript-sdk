@@ -11,6 +11,7 @@ Name | Type
 `cancelUrl` | string
 `planKey` | string
 `method` | string
+`onePlanConfirmed` | boolean
 
 ## Example
 
@@ -23,6 +24,7 @@ const example = {
   "cancelUrl": null,
   "planKey": null,
   "method": null,
+  "onePlanConfirmed": null,
 } satisfies SubscriptionCheckoutRequest
 
 console.log(example)

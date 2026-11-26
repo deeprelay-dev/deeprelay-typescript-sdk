@@ -32,7 +32,7 @@ export interface OpenAIErrorEnvelopeError {
      */
     type: string;
     /**
-     * On a 429 subscription_quota_exhausted this is the tripped gate: monthly_input_tokens, monthly_output_tokens, weekly_input_tokens, weekly_output_tokens, max_usage, input_overshoot (this request's estimated input alone exceeds what is left in the tighter of the monthly and rolling 7-day input allowances), or output_overshoot (the same for the estimated output — the completion bound, max_tokens or the model's declared maximum). On an overshoot the quota is not exhausted — send a smaller request (or a smaller max_tokens) or add credits.
+     * On a 429 subscription_quota_exhausted this is the tripped gate: monthly_input_tokens, monthly_output_tokens, weekly_input_tokens, weekly_output_tokens, max_usage, input_overshoot (this request's estimated input alone exceeds what is left in the tighter of the monthly and weekly input allowances), or output_overshoot (the same for the estimated output — the completion bound, max_tokens or the model's declared maximum). On an overshoot the quota is not exhausted — send a smaller request (or a smaller max_tokens) or add credits.
      * @type {string}
      * @memberof OpenAIErrorEnvelopeError
      */
@@ -44,7 +44,7 @@ export interface OpenAIErrorEnvelopeError {
      */
     code: string;
     /**
-     * Only on a 429 `subscription_quota_exhausted` whose `param` is `weekly_input_tokens` or `weekly_output_tokens` (the rolling 7-day caps): the RFC 3339 time at which enough plan-covered usage ages out of the rolling window for requests to ride the plan again — the earlier of the two windows' free times, each computed from its own dimension. The message names the same time. Omitted on every other error, and omitted when it cannot be computed. There is no Retry-After on this 429 and `x-should-retry` is `false`: wait until this time or add credits, rather than auto-retrying.
+     * Only on a 429 `subscription_quota_exhausted` whose `param` is `weekly_input_tokens` or `weekly_output_tokens` (the weekly caps), or an `input_overshoot` / `output_overshoot` whose tighter window is the weekly one and that would fit a fresh week: the RFC 3339 time the weekly caps reset (both reset together, the same instant as `usage.week_resets_at` and the x-deeprelay-quota-weekly-reset header), when requests can ride the plan again. The message names the same time. Omitted on every other error. There is no Retry-After on this 429 and `x-should-retry` is `false`: wait until this time or add credits, rather than auto-retrying.
      * @type {Date}
      * @memberof OpenAIErrorEnvelopeError
      */

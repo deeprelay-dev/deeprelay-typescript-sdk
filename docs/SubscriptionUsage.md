@@ -13,6 +13,8 @@ Name | Type
 `weightedOutputTokens` | number
 `weeklyWeightedInputTokens` | number
 `weeklyWeightedOutputTokens` | number
+`weekStart` | Date
+`weekResetsAt` | Date
 `costMicroCents` | number
 `searches` | number
 `recentPaygCalls24h` | number
@@ -33,6 +35,8 @@ const example = {
   "weightedOutputTokens": null,
   "weeklyWeightedInputTokens": null,
   "weeklyWeightedOutputTokens": null,
+  "weekStart": null,
+  "weekResetsAt": null,
   "costMicroCents": null,
   "searches": null,
   "recentPaygCalls24h": null,

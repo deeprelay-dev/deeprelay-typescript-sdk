@@ -7,6 +7,7 @@
 Name | Type
 ------------ | -------------
 `planKey` | string
+`onePlanConfirmed` | boolean
 
 ## Example
 
@@ -16,6 +17,7 @@ import type { PayFromBalanceRequest } from '@deeprelay/sdk'
 // TODO: Update the object below with actual values
 const example = {
   "planKey": null,
+  "onePlanConfirmed": null,
 } satisfies PayFromBalanceRequest
 
 console.log(example)

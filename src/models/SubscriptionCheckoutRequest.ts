@@ -44,6 +44,12 @@ export interface SubscriptionCheckoutRequest {
      * @memberof SubscriptionCheckoutRequest
      */
     method?: SubscriptionCheckoutRequestMethodEnum;
+    /**
+     * The buyer's confirmation that this is their only deeprelay plan (one plan per person, https://deeprelay.ai/terms#plans). Required as `true` when the checkout starts a new plan, else 400 `one_plan_confirmation_required`; ignored for a currency switch or the renewal of a plan billed through the previous payment account.
+     * @type {boolean}
+     * @memberof SubscriptionCheckoutRequest
+     */
+    onePlanConfirmed?: boolean;
 }
 
 
@@ -79,6 +85,7 @@ export function SubscriptionCheckoutRequestFromJSONTyped(json: any, ignoreDiscri
         'cancelUrl': json['cancel_url'] == null ? undefined : json['cancel_url'],
         'planKey': json['plan_key'] == null ? undefined : json['plan_key'],
         'method': json['method'] == null ? undefined : json['method'],
+        'onePlanConfirmed': json['one_plan_confirmed'] == null ? undefined : json['one_plan_confirmed'],
     };
 }
 
@@ -97,6 +104,7 @@ export function SubscriptionCheckoutRequestToJSONTyped(value?: SubscriptionCheck
         'cancel_url': value['cancelUrl'],
         'plan_key': value['planKey'],
         'method': value['method'],
+        'one_plan_confirmed': value['onePlanConfirmed'],
     };
 }
 
