@@ -122,6 +122,12 @@ export interface Subscription {
      * @memberof Subscription
      */
     balancePayment?: SubscriptionBalancePayment;
+    /**
+     * A time-boxed discount on the first month of a NEW plan, in percent (for example 50). Present only while the offer is live and the organization would start a new plan (never subscribed, or not entitled and not owing a failed renewal); omitted otherwise. Upgrades and renewals are billed at the full price, and a UPI plan does not get it.
+     * @type {number}
+     * @memberof Subscription
+     */
+    firstMonthPercentOff?: number;
 }
 
 /**
@@ -159,6 +165,7 @@ export function SubscriptionFromJSONTyped(json: any, ignoreDiscriminator: boolea
         'plans': ((json['plans'] as Array<any>).map(SubscriptionTierFromJSON)),
         'renewFromBalance': json['renew_from_balance'],
         'balancePayment': json['balance_payment'] == null ? undefined : SubscriptionBalancePaymentFromJSON(json['balance_payment']),
+        'firstMonthPercentOff': json['first_month_percent_off'] == null ? undefined : json['first_month_percent_off'],
     };
 }
 
@@ -184,6 +191,7 @@ export function SubscriptionToJSONTyped(value?: Subscription | null, ignoreDiscr
         'plans': ((value['plans'] as Array<any>).map(SubscriptionTierToJSON)),
         'renew_from_balance': value['renewFromBalance'],
         'balance_payment': SubscriptionBalancePaymentToJSON(value['balancePayment']),
+        'first_month_percent_off': value['firstMonthPercentOff'],
     };
 }
 

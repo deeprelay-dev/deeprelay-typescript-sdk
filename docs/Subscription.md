@@ -18,6 +18,7 @@ Name | Type
 `plans` | [Array&lt;SubscriptionTier&gt;](SubscriptionTier.md)
 `renewFromBalance` | boolean
 `balancePayment` | [SubscriptionBalancePayment](SubscriptionBalancePayment.md)
+`firstMonthPercentOff` | number
 
 ## Example
 
@@ -37,6 +38,7 @@ const example = {
   "plans": null,
   "renewFromBalance": null,
   "balancePayment": null,
+  "firstMonthPercentOff": 50,
 } satisfies Subscription
 
 console.log(example)
