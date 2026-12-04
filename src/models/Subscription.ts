@@ -128,6 +128,12 @@ export interface Subscription {
      * @memberof Subscription
      */
     firstMonthPercentOff?: number;
+    /**
+     * true while the plan is paused for review; pay-as-you-go keeps working; allowance is credited for the time under review. Plan-covered requests are billed as pay-as-you-go meanwhile, and one the wallet cannot pay fails with 403 `plan_under_review`. Always false for an organization that is not entitled.
+     * @type {boolean}
+     * @memberof Subscription
+     */
+    underReview?: boolean;
 }
 
 /**
@@ -166,6 +172,7 @@ export function SubscriptionFromJSONTyped(json: any, ignoreDiscriminator: boolea
         'renewFromBalance': json['renew_from_balance'],
         'balancePayment': json['balance_payment'] == null ? undefined : SubscriptionBalancePaymentFromJSON(json['balance_payment']),
         'firstMonthPercentOff': json['first_month_percent_off'] == null ? undefined : json['first_month_percent_off'],
+        'underReview': json['under_review'] == null ? undefined : json['under_review'],
     };
 }
 
@@ -192,6 +199,7 @@ export function SubscriptionToJSONTyped(value?: Subscription | null, ignoreDiscr
         'renew_from_balance': value['renewFromBalance'],
         'balance_payment': SubscriptionBalancePaymentToJSON(value['balancePayment']),
         'first_month_percent_off': value['firstMonthPercentOff'],
+        'under_review': value['underReview'],
     };
 }
 
