@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime';
+import type { PendingDeposit } from './PendingDeposit';
+import {
+    PendingDepositFromJSON,
+    PendingDepositFromJSONTyped,
+    PendingDepositToJSON,
+    PendingDepositToJSONTyped,
+} from './PendingDeposit';
+
 /**
  * How the organization's balance splits for paying a plan. free_credit_cents + pending_deposit_cents + spendable_cents equals the balance (zero when the balance is negative).
  * 
@@ -45,11 +53,17 @@ export interface SubscriptionBalancePayment {
      */
     pendingDepositCents: number;
     /**
-     * When the oldest pending deposit can pay for a plan.
+     * When the oldest pending deposit can pay for a plan. With several pending deposits the rest unlock later; see `pending_schedule`.
      * @type {Date}
      * @memberof SubscriptionBalancePayment
      */
     pendingUntil?: Date;
+    /**
+     * Recent card/UPI deposits that can pay for a plan only 24 hours after they land, oldest first. A new deposit pays for usage right away. Absent when nothing is pending.
+     * @type {Array<PendingDeposit>}
+     * @memberof SubscriptionBalancePayment
+     */
+    pendingSchedule?: Array<PendingDeposit>;
 }
 
 /**
@@ -78,6 +92,7 @@ export function SubscriptionBalancePaymentFromJSONTyped(json: any, ignoreDiscrim
         'freeCreditCents': json['free_credit_cents'],
         'pendingDepositCents': json['pending_deposit_cents'],
         'pendingUntil': json['pending_until'] == null ? undefined : (new Date(json['pending_until'])),
+        'pendingSchedule': json['pending_schedule'] == null ? undefined : ((json['pending_schedule'] as Array<any>).map(PendingDepositFromJSON)),
     };
 }
 
@@ -97,6 +112,7 @@ export function SubscriptionBalancePaymentToJSONTyped(value?: SubscriptionBalanc
         'free_credit_cents': value['freeCreditCents'],
         'pending_deposit_cents': value['pendingDepositCents'],
         'pending_until': value['pendingUntil'] == null ? value['pendingUntil'] : value['pendingUntil'].toISOString(),
+        'pending_schedule': value['pendingSchedule'] == null ? undefined : ((value['pendingSchedule'] as Array<any>).map(PendingDepositToJSON)),
     };
 }
 

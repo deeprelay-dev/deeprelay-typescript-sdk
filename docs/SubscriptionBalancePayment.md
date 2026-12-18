@@ -12,6 +12,7 @@ Name | Type
 `freeCreditCents` | number
 `pendingDepositCents` | number
 `pendingUntil` | Date
+`pendingSchedule` | [Array&lt;PendingDeposit&gt;](PendingDeposit.md)
 
 ## Example
 
@@ -25,6 +26,7 @@ const example = {
   "freeCreditCents": null,
   "pendingDepositCents": null,
   "pendingUntil": null,
+  "pendingSchedule": null,
 } satisfies SubscriptionBalancePayment
 
 console.log(example)

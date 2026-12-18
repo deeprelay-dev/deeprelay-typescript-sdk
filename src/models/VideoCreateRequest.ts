@@ -43,6 +43,24 @@ export interface VideoCreateRequest {
      * @memberof VideoCreateRequest
      */
     seconds?: number;
+    /**
+     * Output resolution, for models with a `resolution` parameter descriptor: one of its enum values (`480p`, `720p`, `1080p`, `4k`; matched case-insensitively). Omitted means the descriptor default (720p). Each resolution bills its own per-second rate (`pricing.video_resolutions`), locked on the job at create. A value outside the enum, or `resolution` on a model without the descriptor, is a 400.
+     * @type {string}
+     * @memberof VideoCreateRequest
+     */
+    resolution?: string;
+    /**
+     * Image-to-video: the first frame, as an https URL or a base64 data URI (data:image/jpeg|png|webp;base64,...), at most 10 MiB. The object form {"image_url": "..."} is also accepted. Only for models listing `input_reference` in `supported_parameters`. Never echoed back on the job object.
+     * @type {string}
+     * @memberof VideoCreateRequest
+     */
+    inputReference?: string;
+    /**
+     * The frame the clip ends on, same forms as `input_reference`, which it requires. Only for models listing `last_frame`.
+     * @type {string}
+     * @memberof VideoCreateRequest
+     */
+    lastFrame?: string;
 }
 
 /**
@@ -68,6 +86,9 @@ export function VideoCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: 
         'prompt': json['prompt'],
         'size': json['size'] == null ? undefined : json['size'],
         'seconds': json['seconds'] == null ? undefined : json['seconds'],
+        'resolution': json['resolution'] == null ? undefined : json['resolution'],
+        'inputReference': json['input_reference'] == null ? undefined : json['input_reference'],
+        'lastFrame': json['last_frame'] == null ? undefined : json['last_frame'],
     };
 }
 
@@ -86,6 +107,9 @@ export function VideoCreateRequestToJSONTyped(value?: VideoCreateRequest | null,
         'prompt': value['prompt'],
         'size': value['size'],
         'seconds': value['seconds'],
+        'resolution': value['resolution'],
+        'input_reference': value['inputReference'],
+        'last_frame': value['lastFrame'],
     };
 }
 

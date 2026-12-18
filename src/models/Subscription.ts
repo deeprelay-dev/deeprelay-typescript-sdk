@@ -27,6 +27,13 @@ import {
     SubscriptionPlanToJSON,
     SubscriptionPlanToJSONTyped,
 } from './SubscriptionPlan';
+import type { SubscriptionRefusal } from './SubscriptionRefusal';
+import {
+    SubscriptionRefusalFromJSON,
+    SubscriptionRefusalFromJSONTyped,
+    SubscriptionRefusalToJSON,
+    SubscriptionRefusalToJSONTyped,
+} from './SubscriptionRefusal';
 import type { SubscriptionTier } from './SubscriptionTier';
 import {
     SubscriptionTierFromJSON,
@@ -134,6 +141,12 @@ export interface Subscription {
      * @memberof Subscription
      */
     underReview?: boolean;
+    /**
+     * 
+     * @type {SubscriptionRefusal}
+     * @memberof Subscription
+     */
+    lastRefusal?: SubscriptionRefusal;
 }
 
 /**
@@ -173,6 +186,7 @@ export function SubscriptionFromJSONTyped(json: any, ignoreDiscriminator: boolea
         'balancePayment': json['balance_payment'] == null ? undefined : SubscriptionBalancePaymentFromJSON(json['balance_payment']),
         'firstMonthPercentOff': json['first_month_percent_off'] == null ? undefined : json['first_month_percent_off'],
         'underReview': json['under_review'] == null ? undefined : json['under_review'],
+        'lastRefusal': json['last_refusal'] == null ? undefined : SubscriptionRefusalFromJSON(json['last_refusal']),
     };
 }
 
@@ -200,6 +214,7 @@ export function SubscriptionToJSONTyped(value?: Subscription | null, ignoreDiscr
         'balance_payment': SubscriptionBalancePaymentToJSON(value['balancePayment']),
         'first_month_percent_off': value['firstMonthPercentOff'],
         'under_review': value['underReview'],
+        'last_refusal': SubscriptionRefusalToJSON(value['lastRefusal']),
     };
 }
 

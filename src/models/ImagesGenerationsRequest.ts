@@ -38,7 +38,7 @@ export interface ImagesGenerationsRequest {
      */
     n?: number;
     /**
-     * Output image dimensions as WxH (e.g. 1024x1024).
+     * Output image size. A model whose `size` parameter descriptor lists named sizes (for example `1.5K`, `2K`, `4K`) takes those keywords or WIDTHxHEIGHT; each is priced by its tier (`pricing.image_sizes` and per_image_microcents), and omitted means the descriptor default (2K). A size the model cannot price is a 400. Other models take WxH (e.g. 1024x1024).
      * @type {string}
      * @memberof ImagesGenerationsRequest
      */

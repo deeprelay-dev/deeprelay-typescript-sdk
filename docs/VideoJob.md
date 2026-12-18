@@ -13,6 +13,7 @@ Name | Type
 `progress` | number
 `size` | string
 `seconds` | number
+`resolution` | string
 `createdAt` | number
 `completedAt` | number
 `expiresAt` | number
@@ -34,6 +35,7 @@ const example = {
   "progress": null,
   "size": null,
   "seconds": null,
+  "resolution": null,
   "createdAt": null,
   "completedAt": null,
   "expiresAt": null,

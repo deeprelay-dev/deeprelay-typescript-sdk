@@ -34,6 +34,16 @@ import {
     EmbeddingsResponseToJSON,
 } from '../models/EmbeddingsResponse';
 import {
+    type ImagesEditsMultipartRequest,
+    ImagesEditsMultipartRequestFromJSON,
+    ImagesEditsMultipartRequestToJSON,
+} from '../models/ImagesEditsMultipartRequest';
+import {
+    type ImagesEditsRequest,
+    ImagesEditsRequestFromJSON,
+    ImagesEditsRequestToJSON,
+} from '../models/ImagesEditsRequest';
+import {
     type ImagesGenerationsRequest,
     ImagesGenerationsRequestFromJSON,
     ImagesGenerationsRequestToJSON,
@@ -63,6 +73,11 @@ import {
     OpenAIErrorEnvelopeFromJSON,
     OpenAIErrorEnvelopeToJSON,
 } from '../models/OpenAIErrorEnvelope';
+import {
+    type VideoCreateMultipartRequest,
+    VideoCreateMultipartRequestFromJSON,
+    VideoCreateMultipartRequestToJSON,
+} from '../models/VideoCreateMultipartRequest';
 import {
     type VideoCreateRequest,
     VideoCreateRequestFromJSON,
@@ -96,6 +111,12 @@ export interface CreateEmbeddingsRequest {
 
 export interface CreateImageRequest {
     imagesGenerationsRequest: ImagesGenerationsRequest;
+    idempotencyKey?: string;
+    xClientRequestId?: string;
+}
+
+export interface CreateImageEditRequest {
+    imagesEditsRequest: ImagesEditsRequest;
     idempotencyKey?: string;
     xClientRequestId?: string;
 }
@@ -382,6 +403,71 @@ export class InferenceApi extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for createImageEdit without sending the request
+     */
+    async createImageEditRequestOpts(requestParameters: CreateImageEditRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['imagesEditsRequest'] == null) {
+            throw new runtime.RequiredError(
+                'imagesEditsRequest',
+                'Required parameter "imagesEditsRequest" was null or undefined when calling createImageEdit().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['idempotencyKey'] != null) {
+            headerParameters['Idempotency-Key'] = String(requestParameters['idempotencyKey']);
+        }
+
+        if (requestParameters['xClientRequestId'] != null) {
+            headerParameters['X-Client-Request-Id'] = String(requestParameters['xClientRequestId']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/images/edits`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: ImagesEditsRequestToJSON(requestParameters['imagesEditsRequest']),
+        };
+    }
+
+    /**
+     * Synchronous image editing: generate images from a prompt and one or more source images. Send JSON with `images` (`[{\"image_url\": \"...\"}]`) or `image` (one reference or an array), each an https URL or a base64 data URI (JPEG, PNG or WebP, at most 10 MiB each, 30 MiB together), or multipart/form-data with one or more `image` file parts (the shape the OpenAI SDKs send). Only models listing `image` in `supported_parameters` take edits; a model\'s source-image cap and any per-source-image price are on its `/v1/models` entry. `mask` is not supported. Billing is per output image plus, where the model prices source images, `per_input_image_microcents` for each source after `free_input_images`, per output image. Returns base64-encoded images only. The request body is capped at 42 MiB (413 `request_too_large`). Pass an `Idempotency-Key` header to make a retried request replay the original response without a second charge.
+     * Edit images (OpenAI-compatible)
+     */
+    async createImageEditRaw(requestParameters: CreateImageEditRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ImagesResponse>> {
+        const requestOptions = await this.createImageEditRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ImagesResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Synchronous image editing: generate images from a prompt and one or more source images. Send JSON with `images` (`[{\"image_url\": \"...\"}]`) or `image` (one reference or an array), each an https URL or a base64 data URI (JPEG, PNG or WebP, at most 10 MiB each, 30 MiB together), or multipart/form-data with one or more `image` file parts (the shape the OpenAI SDKs send). Only models listing `image` in `supported_parameters` take edits; a model\'s source-image cap and any per-source-image price are on its `/v1/models` entry. `mask` is not supported. Billing is per output image plus, where the model prices source images, `per_input_image_microcents` for each source after `free_input_images`, per output image. Returns base64-encoded images only. The request body is capped at 42 MiB (413 `request_too_large`). Pass an `Idempotency-Key` header to make a retried request replay the original response without a second charge.
+     * Edit images (OpenAI-compatible)
+     */
+    async createImageEdit(requestParameters: CreateImageEditRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ImagesResponse> {
+        const response = await this.createImageEditRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for createVideo without sending the request
      */
     async createVideoRequestOpts(requestParameters: CreateVideoRequest): Promise<runtime.RequestOpts> {
@@ -427,7 +513,7 @@ export class InferenceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Submit an asynchronous text-to-video generation job. Returns a job object with status `queued`; poll GET /videos/{id} until `completed`, then stream the result from GET /videos/{id}/content. Pass an `Idempotency-Key` header to make a retried request replay the original response without a second charge.
+     * Submit an asynchronous text-to-video or image-to-video generation job. Returns a job object with status `queued`; poll GET /videos/{id} until `completed`, then stream the result from GET /videos/{id}/content. For image-to-video, pass `input_reference` (the first frame) and optionally `last_frame`, each an https URL or a base64 data URI (JPEG, PNG or WebP, at most 10 MiB), in a JSON body, or as file parts in a multipart/form-data body. Only models listing `input_reference` (and `last_frame`) in `supported_parameters` take them; any other model answers 400 before a job is created. The request body is capped at 42 MiB (413 `request_too_large`). Pass an `Idempotency-Key` header to make a retried request replay the original response without a second charge.
      * Create a video generation job (async)
      */
     async createVideoRaw(requestParameters: CreateVideoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<VideoJob>> {
@@ -438,7 +524,7 @@ export class InferenceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Submit an asynchronous text-to-video generation job. Returns a job object with status `queued`; poll GET /videos/{id} until `completed`, then stream the result from GET /videos/{id}/content. Pass an `Idempotency-Key` header to make a retried request replay the original response without a second charge.
+     * Submit an asynchronous text-to-video or image-to-video generation job. Returns a job object with status `queued`; poll GET /videos/{id} until `completed`, then stream the result from GET /videos/{id}/content. For image-to-video, pass `input_reference` (the first frame) and optionally `last_frame`, each an https URL or a base64 data URI (JPEG, PNG or WebP, at most 10 MiB), in a JSON body, or as file parts in a multipart/form-data body. Only models listing `input_reference` (and `last_frame`) in `supported_parameters` take them; any other model answers 400 before a job is created. The request body is capped at 42 MiB (413 `request_too_large`). Pass an `Idempotency-Key` header to make a retried request replay the original response without a second charge.
      * Create a video generation job (async)
      */
     async createVideo(requestParameters: CreateVideoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<VideoJob> {

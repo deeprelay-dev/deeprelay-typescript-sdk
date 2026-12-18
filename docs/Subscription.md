@@ -20,6 +20,7 @@ Name | Type
 `balancePayment` | [SubscriptionBalancePayment](SubscriptionBalancePayment.md)
 `firstMonthPercentOff` | number
 `underReview` | boolean
+`lastRefusal` | [SubscriptionRefusal](SubscriptionRefusal.md)
 
 ## Example
 
@@ -41,6 +42,7 @@ const example = {
   "balancePayment": null,
   "firstMonthPercentOff": 50,
   "underReview": null,
+  "lastRefusal": null,
 } satisfies Subscription
 
 console.log(example)

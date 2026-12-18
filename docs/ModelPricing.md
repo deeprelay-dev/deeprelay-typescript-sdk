@@ -17,6 +17,10 @@ Name | Type
 `perVideoMicrocents` | number
 `perVideoSecondCents` | number
 `perVideoSecondMicrocents` | number
+`perInputImageMicrocents` | number
+`freeInputImages` | number
+`videoResolutions` | [Array&lt;ModelPricingVideoResolutionsInner&gt;](ModelPricingVideoResolutionsInner.md)
+`imageSizes` | [Array&lt;ModelPricingImageSizesInner&gt;](ModelPricingImageSizesInner.md)
 `perSearchMicrocents` | number
 `period` | string
 `peakWindowsUtc` | [Array&lt;PeakWindow&gt;](PeakWindow.md)
@@ -42,6 +46,10 @@ const example = {
   "perVideoMicrocents": null,
   "perVideoSecondCents": null,
   "perVideoSecondMicrocents": null,
+  "perInputImageMicrocents": null,
+  "freeInputImages": null,
+  "videoResolutions": null,
+  "imageSizes": null,
   "perSearchMicrocents": null,
   "period": null,
   "peakWindowsUtc": null,

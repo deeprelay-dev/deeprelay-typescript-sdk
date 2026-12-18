@@ -10,6 +10,9 @@ Name | Type
 `prompt` | string
 `size` | string
 `seconds` | number
+`resolution` | string
+`inputReference` | string
+`lastFrame` | string
 
 ## Example
 
@@ -22,6 +25,9 @@ const example = {
   "prompt": null,
   "size": null,
   "seconds": null,
+  "resolution": null,
+  "inputReference": null,
+  "lastFrame": null,
 } satisfies VideoCreateRequest
 
 console.log(example)

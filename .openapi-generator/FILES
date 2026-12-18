@@ -42,6 +42,7 @@ docs/CostDetails.md
 docs/CreateBatchRequest.md
 docs/CreateBatchRequestOutputExpiresAfter.md
 docs/CreateCryptoDepositRequest.md
+docs/CreateFileMultipartRequest.md
 docs/CreateFileRequestExpiresAfter.md
 docs/CreateWebhookEndpointRequest.md
 docs/CryptoDeposit.md
@@ -51,6 +52,9 @@ docs/EmbeddingsRequestInput.md
 docs/EmbeddingsResponse.md
 docs/EmbeddingsUsage.md
 docs/GetHealth200Response.md
+docs/ImageInputReference.md
+docs/ImagesEditsMultipartRequest.md
+docs/ImagesEditsRequest.md
 docs/ImagesGenerationsRequest.md
 docs/ImagesResponse.md
 docs/ImagesResponseDataInner.md
@@ -66,11 +70,14 @@ docs/ModelList.md
 docs/ModelMetrics.md
 docs/ModelParametersInner.md
 docs/ModelPricing.md
+docs/ModelPricingImageSizesInner.md
+docs/ModelPricingVideoResolutionsInner.md
 docs/ModelRate.md
 docs/OpenAIErrorEnvelope.md
 docs/OpenAIErrorEnvelopeError.md
 docs/PayFromBalanceRequest.md
 docs/PeakWindow.md
+docs/PendingDeposit.md
 docs/Problem.md
 docs/RefereeStatus.md
 docs/Referral.md
@@ -95,6 +102,7 @@ docs/SubscriptionPortalRequest.md
 docs/SubscriptionPortalSession.md
 docs/SubscriptionPrice.md
 docs/SubscriptionQuota.md
+docs/SubscriptionRefusal.md
 docs/SubscriptionTier.md
 docs/SubscriptionUpgradeRequest.md
 docs/SubscriptionUsage.md
@@ -111,6 +119,7 @@ docs/UsageBucket.md
 docs/UsageCompletionTokensDetails.md
 docs/UsagePage.md
 docs/UsagePromptTokensDetails.md
+docs/VideoCreateMultipartRequest.md
 docs/VideoCreateRequest.md
 docs/VideoJob.md
 docs/VideoList.md
@@ -167,6 +176,7 @@ src/models/CostDetails.ts
 src/models/CreateBatchRequest.ts
 src/models/CreateBatchRequestOutputExpiresAfter.ts
 src/models/CreateCryptoDepositRequest.ts
+src/models/CreateFileMultipartRequest.ts
 src/models/CreateFileRequestExpiresAfter.ts
 src/models/CreateWebhookEndpointRequest.ts
 src/models/CryptoDeposit.ts
@@ -176,6 +186,9 @@ src/models/EmbeddingsRequestInput.ts
 src/models/EmbeddingsResponse.ts
 src/models/EmbeddingsUsage.ts
 src/models/GetHealth200Response.ts
+src/models/ImageInputReference.ts
+src/models/ImagesEditsMultipartRequest.ts
+src/models/ImagesEditsRequest.ts
 src/models/ImagesGenerationsRequest.ts
 src/models/ImagesResponse.ts
 src/models/ImagesResponseDataInner.ts
@@ -189,11 +202,14 @@ src/models/ModelList.ts
 src/models/ModelMetrics.ts
 src/models/ModelParametersInner.ts
 src/models/ModelPricing.ts
+src/models/ModelPricingImageSizesInner.ts
+src/models/ModelPricingVideoResolutionsInner.ts
 src/models/ModelRate.ts
 src/models/OpenAIErrorEnvelope.ts
 src/models/OpenAIErrorEnvelopeError.ts
 src/models/PayFromBalanceRequest.ts
 src/models/PeakWindow.ts
+src/models/PendingDeposit.ts
 src/models/Problem.ts
 src/models/RefereeStatus.ts
 src/models/Referral.ts
@@ -217,6 +233,7 @@ src/models/SubscriptionPortalRequest.ts
 src/models/SubscriptionPortalSession.ts
 src/models/SubscriptionPrice.ts
 src/models/SubscriptionQuota.ts
+src/models/SubscriptionRefusal.ts
 src/models/SubscriptionTier.ts
 src/models/SubscriptionUpgradeRequest.ts
 src/models/SubscriptionUsage.ts
@@ -232,6 +249,7 @@ src/models/UsageBucket.ts
 src/models/UsageCompletionTokensDetails.ts
 src/models/UsagePage.ts
 src/models/UsagePromptTokensDetails.ts
+src/models/VideoCreateMultipartRequest.ts
 src/models/VideoCreateRequest.ts
 src/models/VideoJob.ts
 src/models/VideoList.ts

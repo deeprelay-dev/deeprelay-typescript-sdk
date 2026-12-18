@@ -27,6 +27,20 @@ import {
     ModelBatchPricingToJSON,
     ModelBatchPricingToJSONTyped,
 } from './ModelBatchPricing';
+import type { ModelPricingVideoResolutionsInner } from './ModelPricingVideoResolutionsInner';
+import {
+    ModelPricingVideoResolutionsInnerFromJSON,
+    ModelPricingVideoResolutionsInnerFromJSONTyped,
+    ModelPricingVideoResolutionsInnerToJSON,
+    ModelPricingVideoResolutionsInnerToJSONTyped,
+} from './ModelPricingVideoResolutionsInner';
+import type { ModelPricingImageSizesInner } from './ModelPricingImageSizesInner';
+import {
+    ModelPricingImageSizesInnerFromJSON,
+    ModelPricingImageSizesInnerFromJSONTyped,
+    ModelPricingImageSizesInnerToJSON,
+    ModelPricingImageSizesInnerToJSONTyped,
+} from './ModelPricingImageSizesInner';
 import type { PeakWindow } from './PeakWindow';
 import {
     PeakWindowFromJSON,
@@ -108,6 +122,30 @@ export interface ModelPricing {
      */
     perVideoSecondMicrocents?: number;
     /**
+     * Image models with edits: price per source image of an edit (POST /images/edits) in micro-cents (1e-6 cent), charged per output image for each source after `free_input_images`. Omitted when source images are not billed.
+     * @type {number}
+     * @memberof ModelPricing
+     */
+    perInputImageMicrocents?: number;
+    /**
+     * Source images per output image that are not charged `per_input_image_microcents`.
+     * @type {number}
+     * @memberof ModelPricing
+     */
+    freeInputImages?: number;
+    /**
+     * Video models priced per output resolution: the per-second rate of every resolution `POST /videos` takes, low to high. `per_video_second_microcents` is the default resolution's rate.
+     * @type {Array<ModelPricingVideoResolutionsInner>}
+     * @memberof ModelPricing
+     */
+    videoResolutions?: Array<ModelPricingVideoResolutionsInner>;
+    /**
+     * Image models priced by output size: each named size, the exact dimensions it renders at, and its per-image price, low to high. `per_image_microcents` is the default size's price; any other WIDTHxHEIGHT is priced by the tier its pixel count falls in.
+     * @type {Array<ModelPricingImageSizesInner>}
+     * @memberof ModelPricing
+     */
+    imageSizes?: Array<ModelPricingImageSizesInner>;
+    /**
      * Pay-as-you-go price of one server-side web search, in micro-cents (1e-6 cent); 200000 is $2.00 per 1,000 searches. Present only on models with `web_search: true`. Charged once per search that returns results, on top of the token cost; a failed search is free. The search results the model reads are ordinary prompt tokens at the input rate. Searches inside a subscriber's monthly allowance are covered by the plan, and searches past it (when the organization opted in on `/search/settings`) bill at the separate overflow price shown there, not at this rate.
      * @type {number}
      * @memberof ModelPricing
@@ -184,6 +222,10 @@ export function ModelPricingFromJSONTyped(json: any, ignoreDiscriminator: boolea
         'perVideoMicrocents': json['per_video_microcents'] == null ? undefined : json['per_video_microcents'],
         'perVideoSecondCents': json['per_video_second_cents'] == null ? undefined : json['per_video_second_cents'],
         'perVideoSecondMicrocents': json['per_video_second_microcents'] == null ? undefined : json['per_video_second_microcents'],
+        'perInputImageMicrocents': json['per_input_image_microcents'] == null ? undefined : json['per_input_image_microcents'],
+        'freeInputImages': json['free_input_images'] == null ? undefined : json['free_input_images'],
+        'videoResolutions': json['video_resolutions'] == null ? undefined : ((json['video_resolutions'] as Array<any>).map(ModelPricingVideoResolutionsInnerFromJSON)),
+        'imageSizes': json['image_sizes'] == null ? undefined : ((json['image_sizes'] as Array<any>).map(ModelPricingImageSizesInnerFromJSON)),
         'perSearchMicrocents': json['per_search_microcents'] == null ? undefined : json['per_search_microcents'],
         'period': json['period'] == null ? undefined : json['period'],
         'peakWindowsUtc': json['peak_windows_utc'] == null ? undefined : ((json['peak_windows_utc'] as Array<any>).map(PeakWindowFromJSON)),
@@ -215,6 +257,10 @@ export function ModelPricingToJSONTyped(value?: ModelPricing | null, ignoreDiscr
         'per_video_microcents': value['perVideoMicrocents'],
         'per_video_second_cents': value['perVideoSecondCents'],
         'per_video_second_microcents': value['perVideoSecondMicrocents'],
+        'per_input_image_microcents': value['perInputImageMicrocents'],
+        'free_input_images': value['freeInputImages'],
+        'video_resolutions': value['videoResolutions'] == null ? undefined : ((value['videoResolutions'] as Array<any>).map(ModelPricingVideoResolutionsInnerToJSON)),
+        'image_sizes': value['imageSizes'] == null ? undefined : ((value['imageSizes'] as Array<any>).map(ModelPricingImageSizesInnerToJSON)),
         'per_search_microcents': value['perSearchMicrocents'],
         'period': value['period'],
         'peak_windows_utc': value['peakWindowsUtc'] == null ? undefined : ((value['peakWindowsUtc'] as Array<any>).map(PeakWindowToJSON)),

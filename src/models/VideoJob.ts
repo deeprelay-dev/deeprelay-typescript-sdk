@@ -62,6 +62,12 @@ export interface VideoJob {
      */
     seconds?: number;
     /**
+     * The output resolution the job renders at and is billed for. Present on models priced per resolution.
+     * @type {string}
+     * @memberof VideoJob
+     */
+    resolution?: string;
+    /**
      * Unix timestamp (seconds) when the job was created.
      * @type {number}
      * @memberof VideoJob
@@ -154,6 +160,7 @@ export function VideoJobFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
         'progress': json['progress'],
         'size': json['size'] == null ? undefined : json['size'],
         'seconds': json['seconds'] == null ? undefined : json['seconds'],
+        'resolution': json['resolution'] == null ? undefined : json['resolution'],
         'createdAt': json['created_at'],
         'completedAt': json['completed_at'] == null ? undefined : json['completed_at'],
         'expiresAt': json['expires_at'] == null ? undefined : json['expires_at'],
@@ -181,6 +188,7 @@ export function VideoJobToJSONTyped(value?: VideoJob | null, ignoreDiscriminator
         'progress': value['progress'],
         'size': value['size'],
         'seconds': value['seconds'],
+        'resolution': value['resolution'],
         'created_at': value['createdAt'],
         'completed_at': value['completedAt'],
         'expires_at': value['expiresAt'],
