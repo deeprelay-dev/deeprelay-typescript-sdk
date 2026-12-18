@@ -136,6 +136,12 @@ export interface Subscription {
      */
     firstMonthPercentOff?: number;
     /**
+     * While a first-month offer is live and applies to this organization: the first month's price in US cents per plan key. A plan that is not discounted is absent. This is the amount the checkout charges, on every payment method including a deposit checkout (`method: deposit`) and paying from balance. A plan whose discount would bring the first month below the $0.50 minimum charge is sold at its regular price and is absent. Omitted whenever `first_month_percent_off` is, and when no plan is discounted.
+     * @type {{ [key: string]: number; }}
+     * @memberof Subscription
+     */
+    firstMonthPrices?: { [key: string]: number; };
+    /**
      * true while the plan is paused for review; pay-as-you-go keeps working; allowance is credited for the time under review. Plan-covered requests are billed as pay-as-you-go meanwhile, and one the wallet cannot pay fails with 403 `plan_under_review`. Always false for an organization that is not entitled.
      * @type {boolean}
      * @memberof Subscription
@@ -185,6 +191,7 @@ export function SubscriptionFromJSONTyped(json: any, ignoreDiscriminator: boolea
         'renewFromBalance': json['renew_from_balance'],
         'balancePayment': json['balance_payment'] == null ? undefined : SubscriptionBalancePaymentFromJSON(json['balance_payment']),
         'firstMonthPercentOff': json['first_month_percent_off'] == null ? undefined : json['first_month_percent_off'],
+        'firstMonthPrices': json['first_month_prices'] == null ? undefined : json['first_month_prices'],
         'underReview': json['under_review'] == null ? undefined : json['under_review'],
         'lastRefusal': json['last_refusal'] == null ? undefined : SubscriptionRefusalFromJSON(json['last_refusal']),
     };
@@ -213,6 +220,7 @@ export function SubscriptionToJSONTyped(value?: Subscription | null, ignoreDiscr
         'renew_from_balance': value['renewFromBalance'],
         'balance_payment': SubscriptionBalancePaymentToJSON(value['balancePayment']),
         'first_month_percent_off': value['firstMonthPercentOff'],
+        'first_month_prices': value['firstMonthPrices'],
         'under_review': value['underReview'],
         'last_refusal': SubscriptionRefusalToJSON(value['lastRefusal']),
     };

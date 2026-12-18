@@ -19,6 +19,7 @@ Name | Type
 `renewFromBalance` | boolean
 `balancePayment` | [SubscriptionBalancePayment](SubscriptionBalancePayment.md)
 `firstMonthPercentOff` | number
+`firstMonthPrices` | { [key: string]: number; }
 `underReview` | boolean
 `lastRefusal` | [SubscriptionRefusal](SubscriptionRefusal.md)
 
@@ -41,6 +42,7 @@ const example = {
   "renewFromBalance": null,
   "balancePayment": null,
   "firstMonthPercentOff": 50,
+  "firstMonthPrices": {plus=249},
   "underReview": null,
   "lastRefusal": null,
 } satisfies Subscription

@@ -75,7 +75,7 @@ export class Configuration {
     }
 
     get headers(): HTTPHeaders | undefined {
-        return { 'User-Agent': 'deeprelay-sdk-ts/0.4.21', ...this.configuration.headers };
+        return { 'User-Agent': 'deeprelay-sdk-ts/0.4.22', ...this.configuration.headers };
     }
 
     get credentials(): RequestCredentials | undefined {
